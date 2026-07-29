@@ -1,0 +1,64 @@
+<%- include("partials/header") %>
+
+<section class="confirmation-hero">
+  <div class="container narrow">
+    <span class="confirmation-check" aria-hidden="true">&#10003;</span>
+    <span class="eyebrow light">Request received</span>
+    <h1>You are all set, <%= form.fullName.split(" ")[0] %>.</h1>
+    <p>Your request has been submitted successfully. Save your request number for reference.</p>
+    <div class="request-number">
+      <small>Request number</small>
+      <strong><%= processed.requestNumber %></strong>
+    </div>
+  </div>
+</section>
+
+<section class="section result-section">
+  <div class="container result-grid">
+    <div class="result-main">
+      <div class="result-card">
+        <div class="result-card-head">
+          <div><span class="eyebrow">Request summary</span><h2><%= selectedService.label %></h2></div>
+          <span class="pill success">Submitted</span>
+        </div>
+        <div class="processed-grid">
+          <div><small>Estimated response</small><strong><%= processed.responseTime %></strong></div>
+          <div><small>Service fee</small><strong><%= processed.serviceFee %></strong></div>
+          <div><small>Urgency</small><strong><%= form.urgency %></strong></div>
+          <div><small>Submitted</small><strong><%= processed.submittedAt %> ET</strong></div>
+        </div>
+        <p class="summary-message"><%= processed.summary %></p>
+      </div>
+
+      <div class="result-card details-card">
+        <h2>Submitted details</h2>
+        <dl>
+          <div><dt>Student name</dt><dd><%= form.fullName %></dd></div>
+          <div><dt>Student ID</dt><dd><%= form.studentId %></dd></div>
+          <div><dt>Email</dt><dd><%= form.email %></dd></div>
+          <div><dt>Program</dt><dd><%= form.programName %></dd></div>
+          <div><dt>Contact by</dt><dd><%= form.contactMethod %></dd></div>
+          <div class="full-detail"><dt>Description</dt><dd><%= form.description %></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <aside>
+      <div class="result-card card-image-wrap">
+        <span class="eyebrow">Uploaded student card</span>
+        <img src="<%= cardDataUrl %>" alt="Student card uploaded by <%= form.fullName %>">
+        <small><%= cardFileName %></small>
+      </div>
+      <div class="next-card">
+        <h3>What happens now?</h3>
+        <p>Our student services team will review the request and follow up by <%= form.contactMethod.toLowerCase() %> within the estimated response time.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="container result-actions">
+    <a class="button button-primary" href="/request">Submit another request</a>
+    <a class="text-link" href="/">Return home</a>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

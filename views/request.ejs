@@ -1,0 +1,118 @@
+<%- include("partials/header") %>
+
+<section class="page-hero form-hero">
+  <div class="container">
+    <span class="eyebrow">Student services</span>
+    <h1>Tell us what you need.</h1>
+    <p>Complete the form below. Required fields are marked with an asterisk.</p>
+  </div>
+</section>
+
+<section class="form-section">
+  <div class="container form-layout">
+    <form class="request-form" action="/request" method="post" enctype="multipart/form-data">
+      <fieldset>
+        <legend><span>01</span> Student information</legend>
+        <div class="field-grid">
+          <div class="field">
+            <label for="fullName">Full name <b>*</b></label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" minlength="2" maxlength="80" required value="<%= form.fullName %>" aria-describedby="<%= errors.fullName ? 'fullName-error' : '' %>" aria-invalid="<%= errors.fullName ? 'true' : 'false' %>">
+            <% if (errors.fullName) { %><small class="field-error" id="fullName-error"><%= errors.fullName %></small><% } %>
+          </div>
+          <div class="field">
+            <label for="studentId">Student ID <b>*</b></label>
+            <input id="studentId" name="studentId" type="text" inputmode="numeric" placeholder="123-456-7890" pattern="\d{3}-\d{3}-\d{4}" title="Use the format XXX-XXX-XXXX with digits only" required value="<%= form.studentId %>" aria-describedby="studentId-hint <%= errors.studentId ? 'studentId-error' : '' %>" aria-invalid="<%= errors.studentId ? 'true' : 'false' %>">
+            <small class="hint" id="studentId-hint">Format: XXX-XXX-XXXX</small>
+            <% if (errors.studentId) { %><small class="field-error" id="studentId-error"><%= errors.studentId %></small><% } %>
+          </div>
+          <div class="field">
+            <label for="email">Email address <b>*</b></label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required value="<%= form.email %>" aria-describedby="<%= errors.email ? 'email-error' : '' %>" aria-invalid="<%= errors.email ? 'true' : 'false' %>">
+            <% if (errors.email) { %><small class="field-error" id="email-error"><%= errors.email %></small><% } %>
+          </div>
+          <div class="field">
+            <label for="programName">Program name <b>*</b></label>
+            <input id="programName" name="programName" type="text" maxlength="100" required placeholder="e.g. Web Development" value="<%= form.programName %>" aria-describedby="<%= errors.programName ? 'programName-error' : '' %>" aria-invalid="<%= errors.programName ? 'true' : 'false' %>">
+            <% if (errors.programName) { %><small class="field-error" id="programName-error"><%= errors.programName %></small><% } %>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>02</span> Request details</legend>
+        <div class="field">
+          <label for="serviceType">Service type <b>*</b></label>
+          <select id="serviceType" name="serviceType" required aria-describedby="<%= errors.serviceType ? 'serviceType-error' : '' %>" aria-invalid="<%= errors.serviceType ? 'true' : 'false' %>">
+            <option value="">Select a service</option>
+            <% Object.entries(services).forEach(([key, service]) => { %>
+              <option value="<%= key %>" <%= form.serviceType === key ? "selected" : "" %>><%= service.label %></option>
+            <% }) %>
+          </select>
+          <% if (errors.serviceType) { %><small class="field-error" id="serviceType-error"><%= errors.serviceType %></small><% } %>
+        </div>
+
+        <div class="field" id="urgency-group" role="group" aria-labelledby="urgency-label">
+          <span class="label" id="urgency-label">Urgency level <b>*</b></span>
+          <div class="choice-row">
+            <% ["Low", "Normal", "High"].forEach(level => { %>
+              <label class="choice-card">
+                <input type="radio" name="urgency" value="<%= level %>" required <%= form.urgency === level ? "checked" : "" %>>
+                <span><strong><%= level %></strong><small><%= level === "Low" ? "Can wait a few days" : level === "Normal" ? "Standard processing" : "Time-sensitive request" %></small></span>
+              </label>
+            <% }) %>
+          </div>
+          <% if (errors.urgency) { %><small class="field-error"><%= errors.urgency %></small><% } %>
+        </div>
+
+        <div class="field">
+          <label for="description">Request description <b>*</b></label>
+          <textarea id="description" name="description" rows="6" minlength="15" maxlength="1000" required placeholder="Briefly explain what you need and include any helpful details." aria-describedby="description-hint <%= errors.description ? 'description-error' : '' %>" aria-invalid="<%= errors.description ? 'true' : 'false' %>"><%= form.description %></textarea>
+          <small class="hint" id="description-hint">15-1,000 characters</small>
+          <% if (errors.description) { %><small class="field-error" id="description-error"><%= errors.description %></small><% } %>
+        </div>
+
+        <div class="field" id="contact-group" role="group" aria-labelledby="contact-label">
+          <span class="label" id="contact-label">Preferred contact method <b>*</b></span>
+          <div class="contact-row">
+            <% ["Email", "Phone"].forEach(method => { %>
+              <label><input type="radio" name="contactMethod" value="<%= method %>" required <%= form.contactMethod === method ? "checked" : "" %>> <span><%= method %></span></label>
+            <% }) %>
+          </div>
+          <% if (errors.contactMethod) { %><small class="field-error"><%= errors.contactMethod %></small><% } %>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>03</span> Student card</legend>
+        <div class="field">
+          <label class="upload-box" for="studentCard">
+            <span class="upload-icon" aria-hidden="true">&uarr;</span>
+            <strong>Upload your student card image <b>*</b></strong>
+            <small>JPG, PNG, or WebP up to 2 MB</small>
+            <input id="studentCard" name="studentCard" type="file" required accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="<%= errors.studentCard ? 'studentCard-error' : '' %>" aria-invalid="<%= errors.studentCard ? 'true' : 'false' %>">
+          </label>
+          <% if (errors.studentCard) { %><small class="field-error" id="studentCard-error"><%= errors.studentCard %></small><% } %>
+        </div>
+      </fieldset>
+
+      <div class="form-submit">
+        <p>By submitting, you confirm that the information provided is accurate.</p>
+        <button class="button button-primary" type="submit">Submit request <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </form>
+
+    <aside class="form-aside">
+      <div class="aside-card">
+        <span class="eyebrow">What happens next?</span>
+        <ol>
+          <li><span>1</span><p><strong>Instant confirmation</strong>Receive your unique request number.</p></li>
+          <li><span>2</span><p><strong>Staff review</strong>Your request is sent to the right team.</p></li>
+          <li><span>3</span><p><strong>Follow-up</strong>We contact you using your preferred method.</p></li>
+        </ol>
+      </div>
+      <div class="privacy-note"><strong>Your information is protected.</strong><p>Your student card image is used only to process this request.</p></div>
+    </aside>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

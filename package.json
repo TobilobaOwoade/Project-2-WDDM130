@@ -1,0 +1,25 @@
+{
+  "name": "student-service-portal",
+  "version": "1.0.0",
+  "description": "WDDM130 Project 2 - multi-page Student Service Portal",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-fileupload": "^1.5.2"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.4"
+  },
+  "overrides": {
+    "brace-expansion": "5.0.8"
+  }
+}
